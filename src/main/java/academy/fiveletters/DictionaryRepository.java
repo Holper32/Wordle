@@ -10,6 +10,9 @@ import java.util.List;
 
 public class DictionaryRepository {
 
+    private static final int WORD_LENGTH = 5;
+    private static final int MIN_DICTIONARY_SIZE = 50;
+
     public List<String> loadDictionary(String resourcePath) {
         InputStream inputStream = getClass().getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
@@ -28,7 +31,7 @@ public class DictionaryRepository {
                     continue;
                 }
 
-                if (line.length() != 5) {
+                if (line.length() != WORD_LENGTH) {
                     throw new IllegalArgumentException("Некорректная длина слова: " + line);
                 }
 
@@ -38,7 +41,7 @@ public class DictionaryRepository {
             throw new RuntimeException("ошибка чтения файла", e);
         }
 
-        if (words.size() < 50) {
+        if (words.size() < MIN_DICTIONARY_SIZE) {
             throw new IllegalArgumentException("Словарь должен содержать не менее 50 слов");
         }
         return words;
