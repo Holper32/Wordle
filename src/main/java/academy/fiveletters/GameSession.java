@@ -5,8 +5,6 @@ import java.util.List;
 
 public class GameSession {
 
-    private static final int WORD_LENGTH = 5;
-
     private final String answer;
     private final int maxAttempts;
     private int attemptsUsed;
@@ -16,9 +14,6 @@ public class GameSession {
     public GameSession(String answer, int maxAttempts) {
         if (maxAttempts <= 0) {
             throw new IllegalArgumentException("Максимально количество попыток должно быть больше 0");
-        }
-        if (answer == null || answer.trim().length() != WORD_LENGTH) {
-            throw new IllegalArgumentException("Загаданное слово должно состоять ровно из 5 букв");
         }
         this.answer = answer.toLowerCase();
         this.maxAttempts = maxAttempts;

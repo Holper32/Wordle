@@ -32,7 +32,7 @@ public class DictionaryRepository {
                 }
 
                 if (line.length() != WORD_LENGTH) {
-                    throw new IllegalArgumentException("Некорректная длина слова: " + line);
+                    throw new IllegalArgumentException("Длина слова должна быть 5 букв: " + line);
                 }
 
                 words.add(line.toLowerCase());
