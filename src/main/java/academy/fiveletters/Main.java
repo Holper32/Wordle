@@ -25,6 +25,7 @@ public final class Main {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
         String cliAnswer = "";
+        String cliGuess = "";
         long cliSeed = System.currentTimeMillis();
 
         for (int i = 0; i < args.length - 1; i++) {
@@ -36,8 +37,17 @@ public final class Main {
                 } catch (NumberFormatException e) {
                     LOG.warn("Ошибка формата --seed: {}", args[i + 1]);
                 }
+            }else if ("--guess".equals(args[i])) {
+                cliGuess = args[i + 1];
             }
         }
+        if (!cliAnswer.isBlank() && !cliGuess.isBlank()) {
+            GameSession session = new GameSession(cliAnswer, 6);
+            GuessResult result = gameService.applyGuess(session, cliGuess, dictionary);
+            System.out.println(formatStatuses(result.letterStatuses()));
+            return;
+        }
+
 
         while (true) {
             printMenu();
