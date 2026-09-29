@@ -36,7 +36,7 @@ public class GameService {
         }
 
         if (dictionary == null || !dictionary.contains(guess)) {
-            throw new IllegalArgumentException("Словарный запас не содержит слова: " + guess);
+            throw new IllegalArgumentException("Словарь не содержит слова: " + guess);
         }
 
         List<LetterStatus> statuses = evaluateGuess(session.getAnswer(), guess);
