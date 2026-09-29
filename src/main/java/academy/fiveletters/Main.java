@@ -37,17 +37,16 @@ public final class Main {
                 } catch (NumberFormatException e) {
                     LOG.warn("Ошибка формата --seed: {}", args[i + 1]);
                 }
-            }else if ("--guess".equals(args[i])) {
+            } else if ("--guess".equals(args[i])) {
                 cliGuess = args[i + 1];
             }
         }
         if (!cliAnswer.isBlank() && !cliGuess.isBlank()) {
-            GameSession session = new GameSession(cliAnswer, 6);
+            GameSession session = new GameSession(cliAnswer, MAX_ATTEMPTS);
             GuessResult result = gameService.applyGuess(session, cliGuess, dictionary);
             System.out.println(formatStatuses(result.letterStatuses()));
             return;
         }
-
 
         while (true) {
             printMenu();
