@@ -1,8 +1,12 @@
 package academy.fiveletters.mandatory.mr3;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.Disabled;
+import academy.fiveletters.Main;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.PrintStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,24 +14,47 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR3. Меню и детерминированный режим")
 class MenuTest {
 
+    private String runMain(String[] args, String... inputs) {
+        InputStream origIn = System.in;
+        PrintStream origOut = System.out;
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        try {
+            String inputData = String.join("\n", inputs) + "\n";
+            System.setIn(new ByteArrayInputStream(inputData.getBytes()));
+            System.setOut(new PrintStream(out));
+
+            Main.main(args);
+            return out.toString();
+        } finally {
+            System.setIn(origIn);
+            System.setOut(origOut);
+        }
+    }
+
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Некорректный пункт меню не роняет программу")
     void invalidMenuChoiceDoesNotCrash() {
-        fail("Тест не реализован");
+        String output = runMain(new String[0], "999", "abc", "2");
+
+        assertTrue(output.contains("Некорректный выбор"));
     }
 
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Можно сыграть несколько партий подряд без перезапуска")
     void severalGamesInARow() {
-        fail("Тест не реализован");
+        String output = runMain(new String[] {"--answer", "озеро"}, "1", "озеро", "1", "озеро", "2");
+
+        long winCount = output.lines().filter(line -> line.contains("Победа!")).count();
+        assertTrue(winCount >= 2);
     }
 
     @Test
-    @Disabled("MR3: реализуй тест и удали эту строку")
     @DisplayName("Детерминированный режим даёт предсказуемый вывод для автопроверки")
     void deterministicModeProducesPredictableOutput() {
-        fail("Тест не реализован");
+        String output = runMain(new String[] {"--answer", "озеро"}, "1", "озеро", "2");
+
+        assertTrue(output.contains("Победа!"));
+        assertTrue(output.contains("1") && output.contains("попытк"));
     }
 }
