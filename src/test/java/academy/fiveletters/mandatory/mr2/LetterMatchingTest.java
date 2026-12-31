@@ -1,8 +1,12 @@
 package academy.fiveletters.mandatory.mr2;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Disabled;
+import academy.fiveletters.GameService;
+import academy.fiveletters.GameSession;
+import academy.fiveletters.GuessResult;
+import academy.fiveletters.LetterStatus;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,31 +14,54 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MR2. Проверка букв")
 class LetterMatchingTest {
 
+    private final GameService gameService = new GameService();
+    private final List<String> dictionary = List.of("озеро", "арбуз", "сорок", "оооом", "aaaaa");
+
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Базовый случай: загадано \"озеро\", ввод \"арбуз\" -> ❌🟡❌❌🟡")
     void basicCase() {
-        fail("Тест не реализован");
+        GameSession gameSession = new GameSession("озеро", 6);
+        List<LetterStatus> letterStatuses = List.of(
+                LetterStatus.WRONG,
+                LetterStatus.MISPLACED,
+                LetterStatus.WRONG,
+                LetterStatus.WRONG,
+                LetterStatus.MISPLACED);
+        GuessResult guessResult = gameService.applyGuess(gameSession, "арбуз", dictionary);
+        assertEquals(letterStatuses, guessResult.letterStatuses());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Полное совпадение: загадано \"озеро\", ввод \"озеро\" -> ✅✅✅✅✅")
     void exactMatch() {
-        fail("Тест не реализован");
+        GameSession gameSession = new GameSession("озеро", 6);
+        List<LetterStatus> letterStatuses = List.of(
+                LetterStatus.CORRECT,
+                LetterStatus.CORRECT,
+                LetterStatus.CORRECT,
+                LetterStatus.CORRECT,
+                LetterStatus.CORRECT);
+        GuessResult guessResult = gameService.applyGuess(gameSession, "озеро", dictionary);
+        assertEquals(letterStatuses, guessResult.letterStatuses());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Повторяющиеся буквы: загадано \"сорок\", ввод \"оооом\" -> ❌✅❌✅❌")
     void repeatedLettersAreNotDoubleCounted() {
-        fail("Тест не реализован");
+        GameSession gameSession = new GameSession("сорок", 6);
+        List<LetterStatus> letterStatuses = List.of(
+                LetterStatus.WRONG, LetterStatus.CORRECT, LetterStatus.WRONG, LetterStatus.CORRECT, LetterStatus.WRONG);
+        GuessResult guessResult = gameService.applyGuess(gameSession, "оооом", dictionary);
+        assertEquals(letterStatuses, guessResult.letterStatuses());
     }
 
     @Test
-    @Disabled("MR2: реализуй тест и удали эту строку")
     @DisplayName("Ни одна буква не подошла: все позиции ❌")
     void noMatchingLetters() {
-        fail("Тест не реализован");
+        GameSession gameSession = new GameSession("озеро", 6);
+        List<LetterStatus> letterStatuses = List.of(
+                LetterStatus.WRONG, LetterStatus.WRONG, LetterStatus.WRONG, LetterStatus.WRONG, LetterStatus.WRONG);
+        GuessResult guessResult = gameService.applyGuess(gameSession, "aaaaa", dictionary);
+        assertEquals(letterStatuses, guessResult.letterStatuses());
     }
 }

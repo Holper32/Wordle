@@ -1,5 +1,7 @@
 package academy.fiveletters;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,9 +14,13 @@ public final class Main {
 
     public static void main(String[] args) {
         LOG.debug("Аргументы запуска: {}", String.join(" ", args));
+        CliArgs cliArgs = CliArgs.parse(args);
 
-        // TODO: запустить игру.
-        System.out.println("«5 букв» — шаблон проекта Т-Академии.");
-        System.out.println("Игра ещё не реализована. Начни с README.");
+        GameService gameService = new GameService();
+        DictionaryRepository dictionaryRepository = new DictionaryRepository();
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+
+        GameController controller = new GameController(gameService, dictionaryRepository, scanner);
+        controller.start(cliArgs);
     }
 }
